@@ -1,0 +1,9 @@
+name: slo-serving
+
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - httpx
+      - pytest
+      - pytest-asyncio
