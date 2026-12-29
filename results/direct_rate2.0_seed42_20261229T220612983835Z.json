@@ -1,0 +1,27 @@
+{
+  "timestamp": "20261229T220612983835Z",
+  "config": {
+    "base_url": "http://127.0.0.1:8000",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "policy": "direct",
+    "capacity": null,
+    "num_requests": 100,
+    "request_rate": 2.0,
+    "seed": 42,
+    "max_queue_size": 100,
+    "queue_timeout": 5.0,
+    "ttft_slo": 0.5,
+    "tpot_slo": 0.05,
+    "output_dir": "results"
+  },
+  "total_time": 2.0,
+  "metrics": {
+    "goodput": 0.5
+  },
+  "results": [
+    {
+      "request_id": 0,
+      "status": "success"
+    }
+  ]
+}

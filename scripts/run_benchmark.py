@@ -54,7 +54,7 @@ def build_policy(
     else:
         raise ValueError(f"Unknown policy: {args.policy}")
 
-async def main(args: argparse.Namespace) -> None:
+async def main(args: argparse.Namespace) -> tuple[list[dict], dict, float]:
 
     # 1. Build policy
     policy_controller, cost_function = build_policy(args)
@@ -90,6 +90,7 @@ async def main(args: argparse.Namespace) -> None:
     print("Benchmark Metrics:")
     for key, value in metrics.items():
         print(f"{key}: {value}")
+    return results, metrics, total_time
 
 def save_results(
     args: argparse.Namespace,
