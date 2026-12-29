@@ -2,8 +2,6 @@ import math
 import random
 from dataclasses import dataclass
 
-
-
 def _validate_count(num_requests: int) -> None:
     if isinstance(num_requests, bool) or not isinstance(num_requests, int):
         raise TypeError("num_requests must be an integer")

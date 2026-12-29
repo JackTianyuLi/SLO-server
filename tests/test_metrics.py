@@ -91,3 +91,34 @@ def test_single_token_slo():
 
     result["ttft"] = 0.51
     assert not is_slo_met(result, ttft_slo=0.5, tpot_slo=0.05)
+
+
+def test_admission_metrics():
+    results = [
+        {"status": "success", "ttft": 0.2, "tpot": 0.03,
+         "latency": 0.5, "completion_tokens": 11},
+        {"status": "success", "ttft": 0.7, "tpot": 0.03,
+         "latency": 1.0, "completion_tokens": 11},
+        {"status": "rejected"},
+        {"status": "timeout"},
+        {"status": "failed"},
+    ]
+
+    metrics = compute_metrics(results, total_time=5.0, ttft_slo=0.5, tpot_slo=0.05)
+
+    assert metrics["total_requests"] == 5
+    assert metrics["successful_requests"] == 2
+    assert metrics["slo_met_requests"] == 1
+    assert metrics["rejected_requests"] == 1
+    assert metrics["timeout_requests"] == 1
+    assert metrics["failed_requests"] == 1
+    assert metrics["unsuccessful_requests"] == 3
+
+    assert metrics["success_rate"] == pytest.approx(0.4)
+    assert metrics["failure_rate"] == pytest.approx(0.2)
+    assert metrics["rejection_rate"] == pytest.approx(0.2)
+    assert metrics["admission_timeout_rate"] == pytest.approx(0.2)
+    assert metrics["unsuccessful_rate"] == pytest.approx(0.6)
+    assert metrics["slo_attainment"] == pytest.approx(0.2)
+    assert metrics["request_throughput"] == pytest.approx(0.4)
+    assert metrics["goodput"] == pytest.approx(0.2)
